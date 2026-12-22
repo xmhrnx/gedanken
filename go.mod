@@ -6,7 +6,7 @@ require (
 	gioui.org v0.10.2
 	github.com/go-fonts/stix v0.2.2
 	github.com/xmhrnx/giode v1.0.25-alpha.1
-	github.com/xmhrnx/giode/autoupdate v0.0.0-20261222103513-89cf79e36fe4
+	github.com/xmhrnx/giode/autoupdate v0.0.0-20261222191039-7c8752d5f83e
 )
 
 require golang.org/x/mod v0.32.0 // indirect
