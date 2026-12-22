@@ -94,7 +94,7 @@ The build already carries what review checks for:
 - **Privacy manifest:** `PrivacyInfo.xcprivacy` from `[privacy]`: no tracking,
   no collected data, and the file timestamp and system boot time APIs Go uses.
 - **Export compliance:** `ITSAppUsesNonExemptEncryption = false`. The app uses
-  no encryption at all; it has no network code.
+  HTTPS for release checks.
 - **Permissions:** none, so there are no usage strings.
 
 The app runs on iPhone and iPad (Giode builds for both), so App Store Connect
@@ -152,8 +152,8 @@ Privacy policy URL, for both stores: https://xmhrnx.github.io/gedanken/#privacy
   user interaction and sharing of location or personal information. Expected
   rating: Everyone / PEGI 3.
 
-**App Privacy (App Store):** "Data Not Collected". The app has no network code
-and sends nothing anywhere. Tracking: No.
+Review the store privacy disclosures for the release check. GitHub receives
+the network request. The finished-lesson list stays on the device.
 
 **Data safety (Google Play):**
 - Does your app collect or share any of the required user data types? **No.**

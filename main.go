@@ -2,6 +2,7 @@
 package main
 
 import (
+	"gedanken/internal/selfupdate"
 	"image"
 	"log"
 
@@ -35,6 +36,7 @@ func main() {
 		Resizable:  true,
 		Background: "theme.background",
 	})
+	defer selfupdate.Config(app).Start().Stop()
 	if err := app.Run(root.View); err != nil {
 		log.Fatal(err)
 	}
