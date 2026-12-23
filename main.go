@@ -36,8 +36,7 @@ func main() {
 		Resizable:  true,
 		Background: "theme.background",
 	})
-	defer selfupdate.Config(app).Start().Stop()
-	if err := app.Run(root.View); err != nil {
+	if err := selfupdate.Updates.Run(app, root.View); err != nil {
 		log.Fatal(err)
 	}
 }

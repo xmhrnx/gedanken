@@ -30,13 +30,15 @@ type Home struct {
 }
 
 // NewHome creates the home screen; onOpen opens chapter seed of a part.
-func NewHome(course *curriculum.Course, tracker *progress.Tracker, onOpen func(part, seed int, ch curriculum.Chapter)) *Home {
+func NewHome(course *curriculum.Course, tracker *progress.Tracker, onOpen func(part, seed int, ch curriculum.Chapter), openSettings func()) *Home {
 	h := &Home{}
 	orbital := models.NewOrbitalCloud(300, false)
 	total := lessonCount(course)
 	h.rows = append(h.rows, homeRow{key: "hero",
 		build:   func() giode.Element { return components.HomeHero(orbital, tracker.Total(), total) },
 		version: func() any { return tracker.Total() }})
+	settings := components.ColumnRow(giode.Button("Settings").Variant(giode.VariantOutlined).OnClick(openSettings), 12)
+	h.rows = append(h.rows, homeRow{key: "settings", build: func() giode.Element { return settings }, version: func() any { return 0 }})
 	for pi, part := range course.Parts {
 		header := components.ColumnRow(components.PartHeader(pi, part.Title, len(part.Chapters)), 16)
 		h.rows = append(h.rows, homeRow{key: fmt.Sprintf("part-%d", pi),

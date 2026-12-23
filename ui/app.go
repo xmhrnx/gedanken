@@ -2,6 +2,7 @@
 package ui
 
 import (
+	"gedanken/internal/selfupdate"
 	"io/fs"
 
 	"github.com/xmhrnx/giode"
@@ -9,6 +10,7 @@ import (
 
 	"gedanken/internal/curriculum"
 	"gedanken/internal/progress"
+	"gedanken/ui/components"
 	"gedanken/ui/screens"
 	"gedanken/ui/theme"
 )
@@ -31,7 +33,7 @@ func NewApp(content fs.FS, course *curriculum.Course) *App {
 	saved := settings.Value(progressKey, map[string]bool{})
 	tracker := progress.New(saved, func(done map[string]bool) error { return settings.Save(progressKey, done) })
 	a := &App{content: content, course: course, tracker: tracker}
-	a.nav = NewNavigator(screens.NewHome(course, a.tracker, a.openChapter))
+	a.nav = NewNavigator(screens.NewHome(course, a.tracker, a.openChapter, a.openSettings))
 	return a
 }
 
@@ -59,3 +61,9 @@ func (a *App) newLesson(i int) *screens.LessonScreen {
 }
 
 func (a *App) back() { a.nav.Pop() }
+
+func (a *App) openSettings() {
+	a.nav.Push(giode.Stack(giode.Styles{Width: -1, Height: -1, Background: theme.Background},
+		components.TopBar(components.NewBackButton(a.back), "Settings"),
+		components.ColumnRow(selfupdate.Updates.Panel(), 16)))
+}
